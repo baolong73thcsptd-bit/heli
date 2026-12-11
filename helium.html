@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyên tố Helium (He) - Dự án STEM Hóa Học</title>
+    <style>
+        :root {
+            --bg-color: #130b1c;
+            --card-bg: #231533;
+            --accent: #f472b6;
+            --text-main: #fdf2f8;
+            --text-muted: #d8b4fe;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header & Hero */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e102d 0%, #831843 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid #4c1d95;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Periodic Card */
+        .element-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.2);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .card-symbol {
+            font-size: 6rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(244, 114, 182, 0.6);
+        }
+
+        .card-name {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .card-sub {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        /* Atom Animation */
+        .atom-box {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #4c1d95;
+        }
+
+        .atom {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 20px 0;
+        }
+
+        .nucleus {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 32px;
+            height: 32px;
+            background: #fb7185;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px #fb7185;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .orbit {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed rgba(244, 114, 182, 0.5);
+            border-radius: 50%;
+            animation: spin 4s linear infinite;
+        }
+
+        .electron-top {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        .electron-bottom {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Data Sections */
+        .section {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 24px;
+            border: 1px solid #4c1d95;
+        }
+
+        .section h2 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-bottom: 1px solid #4c1d95;
+            padding-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #4c1d95;
+        }
+
+        td:first-child {
+            color: var(--text-muted);
+            width: 40%;
+        }
+
+        td:last-child {
+            font-weight: 600;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .app-item {
+            background-color: #130b1c;
+            padding: 16px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .app-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .app-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>HELIUM (He)</h1>
+        <p>Nguyên tố khí hiếm nhẹ nhất và phổ biến thứ hai trong vũ trụ</p>
+    </header>
+
+    <div class="main-grid">
+        <!-- Ô nguyên tố -->
+        <div class="element-card">
+            <div class="card-top">
+                <span>2</span>
+                <span>4.0026</span>
+            </div>
+            <div class="card-symbol">He</div>
+            <div>
+                <div class="card-name">Helium</div>
+                <div class="card-sub">Khí hiếm • Chu kỳ 1, Nhóm VIIIA</div>
+            </div>
+        </div>
+
+        <!-- Mô hình nguyên tử -->
+        <div class="atom-box">
+            <h3>Mô hình cấu tạo nguyên tử Bohr</h3>
+            <div class="atom">
+                <div class="nucleus">+2</div>
+                <div class="orbit">
+                    <div class="electron-top"></div>
+                    <div class="electron-bottom"></div>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); text-align: center; font-size: 0.95rem;">
+                Cấu hình electron: <strong>1s²</strong> (2 proton trong hạt nhân và 2 electron bão hòa lớp ngoài cùng)
+            </p>
+        </div>
+    </div>
+
+    <!-- Thông số hóa học -->
+    <div class="section">
+        <h2>Thông số cơ bản</h2>
+        <table>
+            <tr>
+                <td>Tên tiếng Việt / Quốc tế</td>
+                <td>Heli / Helium</td>
+            </tr>
+            <tr>
+                <td>Số hiệu nguyên tử (Z)</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>Nguyên tử khối trung bình</td>
+                <td>4,0026 amu</td>
+            </tr>
+            <tr>
+                <td>Số oxi hóa phổ biến</td>
+                <td>0 (Khí trơ về mặt hóa học)</td>
+            </tr>
+            <tr>
+                <td>Điểm sôi</td>
+                <td>-268,93 °C (Thấp nhất trong các nguyên tố)</td>
+            </tr>
+            <tr>
+                <td>Trạng thái tự nhiên (điều kiện thường)</td>
+                <td>Chất khí (He), không màu, không mùi, không vị, không cháy nổ</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Ứng dụng -->
+    <div class="section">
+        <h2>Ứng dụng thực tiễn</h2>
+        <div class="apps-grid">
+            <div class="app-item">
+                <h3>🎈 Khinh khí cầu & Bóng bay</h3>
+                <p>Nhẹ hơn không khí và không cháy nổ, dùng bơm khinh khí cầu và bóng thám không an toàn.</p>
+            </div>
+            <div class="app-item">
+                <h3>🏥 Làm lạnh máy chụp MRI</h3>
+                <p>Helium lỏng (-269 °C) dùng làm mát nam châm siêu dẫn trong máy chụp cộng hưởng từ y tế.</p>
+            </div>
+            <div class="app-item">
+                <h3>🛡️ Môi trường khí trơ</h3>
+                <p>Dùng trong hàn hồ quang bảo vệ kim loại và sản xuất chip bán dẫn, cáp quang.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
